@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principios de Diseño - Accesibilidad</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-button">⬅️ Volver al Menú Principal</a>
+        </header>
+        <main id="contenido" class="content-section">
+            <h2>Navegación por teclado, botones grandes y clics innecesarios</h2>
+            <p>Para mitigar los problemas de movilidad reducida aplicamos las siguientes soluciones:</p>
+            <ul class="accessible-list">
+                <li><strong>Navegación secuencial:</strong> Todo debe responder en orden lógico al presionar la tecla <code>TAB</code>.</li>
+                <li><strong>Zonas de impacto ampliadas:</strong> Botones gigantes (mínimo 60px de alto) con espacio alrededor para evitar errores.</li>
+                <li><strong>Acciones directas:</strong> Se eliminan menús desplegables complejos que requieran mantener el cursor estable.</li>
+            </ul>
+        </main>
+    </div>
+</body>
+</html>

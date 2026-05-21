@@ -1,0 +1,204 @@
+/* --- VARIABLES DE DISEÑO (Para consistencia y fácil mantenimiento) --- */
+:root {
+    --primary: #0f172a;       /* Azul marino profundo (Slate 900) */
+    --primary-light: #1e293b; /* Tono intermedio para estados activos */
+    --accent: #2563eb;        /* Azul eléctrico moderno (Indigo/Blue 600) */
+    --accent-bg: #eff6ff;     /* Fondo sutil azulado */
+    --focus-color: #ea580c;    /* Naranja vibrante para el foco de accesibilidad */
+    --focus-bg: #ffedd5;       /* Fondo cálido para el elemento enfocado */
+    --text-main: #334155;     /* Gris oscuro elegante para lectura descansada */
+    --bg-main: #f8fafc;       /* Fondo gris premium (Slate 50) */
+    --card-bg: #ffffff;
+    --border-radius-lg: 16px;
+    --border-radius-md: 12px;
+    --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- CONFIGURACIÓN GLOBAL Y TIPOGRAFÍA --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.7;
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    padding: 40px 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- ESTADO DE FOCO ULTRA-PROFESIONAL (Indispensable para Teclado/Pulsadores) --- */
+/* En lugar de una línea tosca, usamos un anillo de enfoque doble con alto contraste */
+:focus {
+    outline: 4px solid var(--focus-color) !important;
+    outline-offset: 4px !important;
+    background-color: var(--focus-bg) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 0 8px rgb(234 88 12 / 0.2) !important;
+}
+
+/* --- ENLACES DE SALTO RÁPIDO (Efecto flotante moderno) --- */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: white;
+    padding: 16px 32px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--border-radius-md);
+    z-index: 100;
+    font-size: 1.1rem;
+    box-shadow: var(--shadow-md);
+    transition: top 0.3s ease;
+}
+.skip-link:focus {
+    top: 24px;
+    transform: translateX(-50%);
+}
+
+/* --- CONTENEDOR DE ARQUITECTURA LIMPIA --- */
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 50px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+header {
+    margin-bottom: 40px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 30px;
+}
+
+h1 {
+    color: var(--primary);
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+}
+
+.intro-text {
+    font-size: 1.2rem;
+    color: #64748b;
+    font-weight: 400;
+}
+
+/* --- MENÚ DE BOTONES GIGANTES PREMIUM --- */
+.menu-vertical {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    padding: 28px;
+    min-height: 90px; /* Conserva la altura ergonómica para clics imprecisos */
+    background-color: var(--bg-main);
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: var(--border-radius-md);
+    border: 2px solid #e2e8f0;
+    font-size: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+/* El hover corporativo simula profundidad en lugar de solo cambiar el color drásticamente */
+.nav-button:hover {
+    background-color: var(--accent-bg);
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* --- BOTÓN DE REGRESO ESTILIZADO --- */
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+    padding: 12px 28px;
+    background-color: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 35px;
+    transition: var(--transition);
+}
+.back-button:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-1px);
+}
+
+/* --- SECCIONES DE RESPUESTA --- */
+.content-section {
+    border: 1px solid #e2e8f0;
+    border-radius: var(--border-radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+}
+
+.content-section h2 {
+    color: var(--primary);
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--accent-bg);
+    padding-bottom: 14px;
+}
+
+.content-section p {
+    font-size: 1.2rem;
+    color: var(--text-main);
+    margin-bottom: 24px;
+}
+
+/* Listas con diseño de "Bloques de Información" modernos */
+.accessible-list {
+    list-style: none; /* Quitamos los puntos tradicionales de lista */
+}
+
+.accessible-list li {
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+    padding: 20px;
+    background: var(--bg-main);
+    border-radius: var(--border-radius-md);
+    border-left: 6px solid var(--accent);
+    box-shadow: var(--shadow-sm);
+}
+
+.accessible-list li strong {
+    color: var(--primary);
+    display: block; /* El título del punto va arriba para mejorar la lectura */
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+/* --- PIE DE PÁGINA --- */
+footer {
+    margin-top: 50px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
